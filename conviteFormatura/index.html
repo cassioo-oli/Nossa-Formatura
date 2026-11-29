@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#30465c" />
+    <title>Nosso churrasco de formatura · 18.12.2026</title>
+    <style>
+      :root {
+        --blue: #30465c;
+        --dark: #233748;
+        --sage: #aab7a2;
+        --paper: #f7f3ec;
+        --ink: #28333d;
+        --line: #d4d4c8;
+        --gold: #bc945c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 30px;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      button,
+      input,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button,
+      a {
+        touch-action: manipulation;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :focus-visible {
+        outline: 3px solid #b8772e;
+        outline-offset: 5px;
+      }
+      .wrap {
+        width: min(100% - 40px, 1000px);
+        margin: auto;
+      }
+      .kicker {
+        text-transform: uppercase;
+        letter-spacing: 0.17em;
+        font-size: 0.875rem;
+        font-weight: bold;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h2 {
+        font-family: Georgia, serif;
+        font-size: clamp(2.25rem, 5vw, 3.75rem);
+        font-weight: normal;
+        line-height: 1.12;
+        margin-bottom: 22px;
+      }
+      h3 {
+        font:
+          normal 2rem Georgia,
+          serif;
+      }
+      .intro {
+        max-width: 600px;
+        margin: 0 auto 32px;
+        color: #53606b;
+      }
+      .center {
+        text-align: center;
+      }
+      .button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 24px;
+        background: var(--blue);
+        color: white;
+        border: 1px solid var(--blue);
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 3px;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .button:hover {
+        background: var(--dark);
+        transform: translateY(-2px);
+      }
+      .button.light {
+        background: var(--sage);
+        color: var(--dark);
+        border-color: var(--sage);
+      }
+      .button.outline {
+        background: transparent;
+        color: var(--blue);
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .icon {
+        width: 46px;
+        height: 46px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .symbols {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+      .sticker {
+        display: inline-grid;
+        place-items: center;
+        border: 1px solid currentColor;
+        padding: 12px;
+        transform: rotate(-8deg);
+        background: var(--paper);
+        box-shadow: 3px 4px 0 #28333d20;
+      }
+      .sticker:nth-child(even) {
+        transform: rotate(9deg);
+      }
+      .doodles {
+        display: flex;
+        gap: 22px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 35px 0;
+      }
+      .doodles .icon {
+        width: 38px;
+        height: 38px;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 0;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.875rem;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      nav .links {
+        display: flex;
+        gap: 22px;
+      }
+      .brand {
+        font-weight: bold;
+        letter-spacing: 0.12em;
+      }
+      .hero {
+        padding: 65px 0 35px;
+        overflow: hidden;
+      }
+      .hero-label {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+      .calendar {
+        width: min(88%, 660px);
+        margin: 50px auto 75px;
+        position: relative;
+        transform: rotate(-12deg);
+        border: 3px solid var(--ink);
+        padding: 27px 34px 40px;
+        min-height: 520px;
+        background:
+          radial-gradient(#30465c0c 0.8px, transparent 1px) 0 0/4px 4px,
+          var(--paper);
+      }
+      .calendar:before,
+      .calendar:after {
+        content: "";
+        position: absolute;
+        left: -65vw;
+        right: -65vw;
+        height: 3px;
+        background: var(--ink);
+      }
+      .calendar:before {
+        top: -3px;
+      }
+      .calendar:after {
+        bottom: -3px;
+      }
+      .cal-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .calendar h1 {
+        font-size: clamp(3.3rem, 8vw, 6rem);
+        font-weight: 900;
+        line-height: 0.92;
+        letter-spacing: -0.055em;
+        margin: 30px 0;
+      }
+      .day {
+        font-size: 1.8rem;
+        line-height: 1.05;
+        text-align: right;
+      }
+      .day strong {
+        display: block;
+        font-size: 2.6rem;
+      }
+      .calendar blockquote {
+        font:
+          italic clamp(1.25rem, 3.7vw, 1.8rem) / 1.5 Georgia,
+          serif;
+        max-width: 480px;
+        margin: 25px auto 0;
+        text-align: center;
+      }
+      .calendar .mini-star {
+        position: absolute;
+        right: 30px;
+        top: 145px;
+        color: var(--gold);
+        font-size: 4rem;
+      }
+      .cal-date {
+        display: inline-block;
+        padding: 8px 16px;
+        background: var(--sage);
+        font-weight: bold;
+        font-size: 0.875rem;
+        letter-spacing: 0.1em;
+        transform: rotate(4deg);
+        margin-top: 10px;
+      }
+      .edge-date {
+        position: absolute;
+        bottom: -68px;
+        left: 6px;
+        font-size: 1.5rem;
+        line-height: 1.1;
+      }
+      .hero-foot {
+        position: relative;
+        text-align: center;
+        background: var(--paper);
+        padding: 15px 0;
+      }
+      .hero-foot p {
+        margin-bottom: 12px;
+      }
+      .hero-foot a {
+        font-size: 0.875rem;
+        text-underline-offset: 5px;
+      }
+      .section {
+        padding: 80px 0;
+      }
+      .invite {
+        background: var(--blue);
+        color: var(--paper);
+        position: relative;
+      }
+      .invite .kicker {
+        color: var(--sage);
+      }
+      .invite .intro {
+        color: #e0e5df;
+      }
+      .invitation {
+        max-width: 750px;
+        margin: auto;
+        border: 1px solid #aab7a288;
+        padding: 45px 28px;
+        text-align: center;
+      }
+      .graduates {
+        width: 230px;
+        height: 130px;
+        fill: var(--paper);
+        margin: 8px auto 22px;
+        display: block;
+      }
+      .invite h2 {
+        font-size: clamp(2.5rem, 7vw, 4.6rem);
+      }
+      .event-details {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin: 30px 0;
+        padding: 22px 0;
+        border-block: 1px solid #aab7a255;
+      }
+      .event-details span {
+        display: block;
+        font-size: 0.875rem;
+        color: #d6ded4;
+      }
+      .event-details strong {
+        font-size: 1.1rem;
+      }
+      .invite-note {
+        font-size: 0.875rem;
+        color: #e0e5df;
+        max-width: 500px;
+        margin: 25px auto 0;
+      }
+      .menu {
+        background: #e7ebdf;
+      }
+      .menu-ticket {
+        max-width: 720px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        background: var(--paper);
+        border: 1px solid var(--blue);
+        box-shadow: 8px 8px 0 #30465c15;
+      }
+      .menu-text {
+        padding: 32px;
+      }
+      .menu-text h3 {
+        font-size: 3.3rem;
+        margin: 8px 0;
+      }
+      .menu-text p {
+        margin-bottom: 0;
+      }
+      .menu-price {
+        display: grid;
+        align-content: center;
+        text-align: center;
+        border-left: 2px dashed #30465c45;
+        padding: 30px;
+      }
+      .menu-price strong {
+        font:
+          3.3rem Georgia,
+          serif;
+        white-space: nowrap;
+      }
+      .menu-price small {
+        font-size: 0.875rem;
+      }
+      .location-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 35px;
+        align-items: center;
+      }
+      .location-card {
+        border: 1px solid var(--blue);
+        background: #e7ebdf;
+        box-shadow: 7px 7px 0 #30465c15;
+      }
+      .map-cover {
+        min-height: 315px;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        padding: 30px;
+        background: linear-gradient(
+            35deg,
+            transparent 48%,
+            #30465c10 48%,
+            #30465c10 52%,
+            transparent 52%
+          )
+          0 0/70px 70px;
+      }
+      .map-cover .icon {
+        margin: 0 auto 20px;
+        width: 70px;
+        height: 70px;
+      }
+      .location-card iframe {
+        display: block;
+        width: 100%;
+        height: 350px;
+        border: 0;
+      }
+      .map-caption {
+        padding: 12px 20px;
+        border-top: 1px solid #30465c44;
+        font-size: 0.875rem;
+        margin: 0;
+      }
+      .address {
+        font-style: normal;
+        margin-bottom: 22px;
+      }
+      .copy-status {
+        min-height: 1.7em;
+        font-size: 0.875rem;
+        margin-top: 10px;
+      }
+      .rsvp {
+        padding-top: 25px;
+      }
+      .rsvp-card {
+        background: var(--blue);
+        color: var(--paper);
+        padding: 50px 30px;
+        text-align: center;
+        position: relative;
+      }
+      .rsvp-card .icon {
+        color: var(--sage);
+        margin-bottom: 20px;
+      }
+      .rsvp-card p {
+        max-width: 530px;
+        margin: 0 auto 20px;
+      }
+      .deadline {
+        margin-top: 25px !important;
+        font-size: 0.875rem;
+        color: #d6ded4;
+      }
+      .form-section {
+        border: 1px solid var(--blue);
+        border-top: 0;
+        padding: 40px;
+        background: white;
+        scroll-margin-top: 25px;
+      }
+      .form-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .form-header h3 {
+        margin-bottom: 10px;
+      }
+      .form-header .icon {
+        flex: none;
+      }
+      .field {
+        margin: 24px 0;
+      }
+      label,
+      legend {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 9px;
+      }
+      .hint {
+        font-size: 0.875rem;
+        color: #52606b;
+        margin: 8px 0;
+      }
+      input {
+        width: 100%;
+        padding: 13px 14px;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid #82909b;
+        border-radius: 3px;
+      }
+      input:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+      #quantity {
+        max-width: 180px;
+      }
+      fieldset {
+        padding: 0;
+        border: 0;
+        margin: 28px 0;
+      }
+      fieldset:disabled {
+        opacity: 0.6;
+      }
+      .names-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .summary {
+        border-block: 1px dashed var(--line);
+        padding: 16px 0;
+        margin: 25px 0;
+      }
+      .summary strong {
+        color: var(--blue);
+      }
+      .privacy {
+        font-size: 0.875rem;
+        color: #52606b;
+      }
+      .status {
+        min-height: 1.5em;
+        margin: 16px 0 0;
+        color: #8a3c20;
+      }
+      .thanks {
+        padding: 35px 25px;
+        background: #e7ebdf;
+        text-align: center;
+        margin-top: 28px;
+        border: 1px solid #b3c1ae;
+      }
+      .thanks h3 {
+        font-size: 2.3rem;
+        margin: 15px 0;
+      }
+      .thanks .icon {
+        width: 60px;
+        height: 60px;
+      }
+      .response-frame {
+        width: 100%;
+        height: 380px;
+        background: white;
+        border: 1px solid var(--line);
+        margin-top: 20px;
+      }
+      footer {
+        text-align: center;
+        padding: 35px 20px;
+        font-size: 0.875rem;
+      }
+      footer p {
+        margin: 6px 0;
+      }
+      .footer-code {
+        font: 1rem monospace;
+        color: #54654d;
+      }
+      .skip {
+        position: absolute;
+        left: 12px;
+        top: -100px;
+        z-index: 10;
+        padding: 12px;
+        background: white;
+      }
+      .skip:focus {
+        top: 10px;
+      }
+      @media (max-width: 680px) {
+        .wrap {
+          width: calc(100% - 32px);
+        }
+        nav .links {
+          gap: 14px;
+        }
+        nav .brand {
+          font-size: 0.75rem;
+          max-width: 105px;
+        }
+        nav .links a {
+          font-size: 0.8rem;
+        }
+        .hero {
+          padding-top: 35px;
+        }
+        .hero-label {
+          font-size: 0.75rem;
+          margin-bottom: 35px;
+        }
+        .calendar {
+          padding: 20px;
+          min-height: 440px;
+          width: 82%;
+          margin-top: 40px;
+        }
+        .calendar h1 {
+          margin-top: 40px;
+        }
+        .calendar .mini-star {
+          right: 20px;
+          top: 130px;
+          font-size: 3rem;
+        }
+        .day {
+          font-size: 1.3rem;
+        }
+        .day strong {
+          font-size: 2rem;
+        }
+        .cal-date {
+          font-size: 0.75rem;
+        }
+        .section {
+          padding: 55px 0;
+        }
+        .invitation {
+          padding: 35px 20px;
+        }
+        .event-details {
+          gap: 20px;
+        }
+        .menu-ticket {
+          grid-template-columns: 1fr;
+        }
+        .menu-price {
+          border-left: 0;
+          border-top: 2px dashed #30465c45;
+          padding: 20px;
+        }
+        .menu-text {
+          text-align: center;
+        }
+        .location-grid {
+          grid-template-columns: 1fr;
+        }
+        .doodles {
+          gap: 14px;
+        }
+        .doodles .icon {
+          width: 28px;
+          height: 28px;
+        }
+        .sticker {
+          padding: 8px;
+        }
+        .form-section {
+          padding: 28px 20px;
+        }
+        .names-grid {
+          grid-template-columns: 1fr;
+        }
+        .rsvp-card {
+          padding: 35px 22px;
+        }
+        .actions .button {
+          flex: 1;
+        }
+        .form-section .button {
+          width: 100%;
+        }
+        .edge-date {
+          font-size: 1.2rem;
+          bottom: -54px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *:before,
+        *:after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* Recortes preparados a partir das imagens enviadas. Cada célula é um adesivo. */
+      .collage {
+        display: inline-block;
+        width: 150px;
+        height: 150px;
+        flex: none;
+        background-image: url("assets/adesivos.png");
+        background-size: 300% 200%;
+        background-repeat: no-repeat;
+        pointer-events: none;
+        vertical-align: middle;
+        filter: drop-shadow(2px 5px 2px #00000014);
+      }
+      .collage.pin {
+        background-position: 0 0;
+      }
+      .collage.megaphone {
+        background-position: 50% 0;
+      }
+      .collage.bulb {
+        background-position: 100% 0;
+      }
+      .collage.camera {
+        background-position: 0 100%;
+      }
+      .collage.burst {
+        background-position: 50% 100%;
+      }
+      .collage.bolt {
+        background-position: 100% 100%;
+      }
+      .calendar > .collage.pin {
+        position: absolute;
+        top: -68px;
+        left: 35px;
+        width: 100px;
+        height: 100px;
+        transform: rotate(8deg);
+        z-index: 2;
+      }
+      .calendar > .collage.burst {
+        position: absolute;
+        right: 25px;
+        top: 140px;
+        width: 115px;
+        height: 115px;
+        transform: rotate(13deg);
+      }
+      .scrapbook-strip {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 35px;
+        margin: 15px 0 0;
+      }
+      .scrapbook-strip .camera {
+        transform: rotate(-12deg);
+        width: 165px;
+        height: 165px;
+      }
+      .scrapbook-strip .bolt {
+        transform: rotate(12deg);
+        width: 80px;
+        height: 100px;
+      }
+      .scrapbook-strip .megaphone {
+        transform: rotate(8deg);
+        width: 150px;
+        height: 150px;
+      }
+      .menu .center {
+        position: relative;
+        padding-top: 15px;
+      }
+      .menu .center > .bulb {
+        width: 100px;
+        height: 100px;
+        transform: rotate(13deg);
+        margin-bottom: 10px;
+      }
+      .rsvp-card > .megaphone {
+        width: 135px;
+        height: 135px;
+        transform: rotate(-9deg);
+        margin-bottom: 12px;
+      }
+      .thanks > .burst {
+        width: 90px;
+        height: 90px;
+      }
+      .footer-collage {
+        height: 85px;
+        margin: 0 auto 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+      }
+      .footer-collage .collage {
+        width: 80px;
+        height: 80px;
+      }
+      .footer-collage .camera {
+        transform: rotate(-10deg);
+      }
+      .footer-collage .bolt {
+        width: 55px;
+        height: 65px;
+        transform: rotate(15deg);
+      }
+      .start-time {
+        font:
+          1.5rem Georgia,
+          serif;
+        letter-spacing: 0.02em;
+        border-block: 1px solid #aab7a255;
+        padding: 20px;
+        margin: 25px 0;
+      }
+      .location-card {
+        overflow: hidden;
+      }
+      .location-grid .actions {
+        gap: 12px;
+      }
+      .location-grid .actions .button {
+        flex: initial;
+      }
+      @media (max-width: 680px) {
+        .calendar > .collage.pin {
+          width: 75px;
+          height: 75px;
+          top: -49px;
+          left: 20px;
+        }
+        .calendar > .collage.burst {
+          width: 85px;
+          height: 85px;
+          right: 9px;
+          top: 135px;
+        }
+        .scrapbook-strip {
+          gap: 16px;
+        }
+        .scrapbook-strip .camera {
+          width: 110px;
+          height: 110px;
+        }
+        .scrapbook-strip .megaphone {
+          width: 105px;
+          height: 105px;
+        }
+        .scrapbook-strip .bolt {
+          width: 50px;
+          height: 65px;
+        }
+        .menu .center > .bulb {
+          width: 80px;
+          height: 80px;
+        }
+        .rsvp-card > .megaphone {
+          width: 110px;
+          height: 110px;
+        }
+      }
+
+      .original-portraits {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin: 24px auto 30px;
+      }
+      .original-portraits figure {
+        margin: 0;
+        width: min(42%, 220px);
+      }
+      .original-portraits img {
+        display: block;
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        object-position: top;
+        border: 5px solid var(--paper);
+        box-shadow: 0 5px 18px #10182030;
+        filter: grayscale(1);
+      }
+      .original-portraits figcaption {
+        font-size: 0.8rem;
+        text-align: center;
+        margin-top: 7px;
+        color: inherit;
+      }
+      .verify-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 18px 0;
+      }
+      .confirmed-result {
+        margin-top: 24px;
+        padding: 28px 20px;
+        background: #e7ebdf;
+        border: 1px solid #b3c1ae;
+        text-align: center;
+        color: var(--ink);
+      }
+      .confirmed-result h3 {
+        margin: 12px 0;
+      }
+      .confirmed-result img {
+        display: block;
+        width: min(100%, 560px);
+        height: auto;
+        margin: 18px auto 0;
+      }
+      .retry-result {
+        margin-top: 20px;
+        padding: 22px;
+        background: #fff0e9;
+        border: 1px solid #d9a28d;
+        color: #73351f;
+        text-align: center;
+      }
+      @media (max-width: 520px) {
+        .original-portraits figure {
+          width: 42%;
+        }
+        .original-portraits img {
+          height: 175px;
+        }
+        .verify-actions .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="robot" viewBox="0 0 64 64">
+          <path
+            d="M32 8v8m-4-12h8M12 22h40v30H12zM6 31h6m40 0h6M22 52v8m20-8v8M23 42h18"
+          />
+          <circle cx="23" cy="32" r="3" />
+          <circle cx="41" cy="32" r="3" />
+        </symbol>
+        <symbol id="camera" viewBox="0 0 64 64">
+          <path d="M6 22h52v31H6zM18 22l5-9h18l5 9M12 28h7" />
+          <circle cx="35" cy="37" r="10" />
+          <circle cx="35" cy="37" r="5" />
+        </symbol>
+        <symbol id="cat" viewBox="0 0 64 64">
+          <path
+            d="M14 29V9l16 12h5L50 9v23c9 26-44 29-36-3zM12 36H2m12 7L4 47m47-11h11M50 43l10 4M29 40l3 3 3-3m-3 3v5"
+          />
+          <circle cx="23" cy="32" r="1.5" />
+          <circle cx="42" cy="32" r="1.5" />
+        </symbol>
+        <symbol id="star" viewBox="0 0 64 64">
+          <path d="m32 5 7 19 20 8-20 7-7 20-8-20-19-7 19-8zM52 6v10m-5-5h10" />
+        </symbol>
+        <symbol id="cap" viewBox="0 0 64 64">
+          <path
+            d="m3 23 29-13 29 13-29 14zM15 30v15q17 13 34 0V30m10-5v22m-3 0h6v9h-6z"
+          />
+        </symbol>
+        <symbol id="code" viewBox="0 0 64 64">
+          <path d="M22 16 6 32l16 16m20-32 16 16-16 16M37 9 27 55" />
+        </symbol>
+        <symbol id="pin" viewBox="0 0 64 64">
+          <path d="M32 59S12 39 12 25a20 20 0 0 1 40 0C52 39 32 59 32 59z" />
+          <circle cx="32" cy="25" r="7" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#convite">Pular para o convite</a>
+    <div class="wrap">
+      <nav aria-label="Navegação principal">
+        <a class="brand" href="#inicio">NOSSA FORMATURA / 2026</a>
+        <div class="links">
+          <a href="#local">O local</a><a href="#presenca">Confirmar presença</a>
+        </div>
+      </nav>
+    </div>
+    <header class="hero" id="inicio">
+      <div class="wrap">
+        <p class="kicker hero-label">Uma conquista, duas histórias</p>
+        <div class="calendar">
+          <span class="collage pin" aria-hidden="true"></span>
+          <div class="cal-top">
+            <span class="cal-date">DEZEMBRO · 2026</span
+            ><span class="day">SEX<strong>18</strong></span>
+          </div>
+          <h1>SAVE<br />THE<br />DATE</h1>
+          <span class="collage burst" aria-hidden="true"></span>
+          <blockquote>
+            O tempo passou, crescemos e tantas coisas mudaram. Mas algumas
+            histórias merecem ser lembradas e celebradas para sempre.
+          </blockquote>
+        </div>
+        
+    </header>
+    <main>
+      <section id="convite" class="section invite">
+        <div class="wrap">
+          <div class="invitation">
+            <p class="kicker">O grande dia está chegando</p>
+            <div
+              class="original-portraits"
+              aria-label="Fotos originais dos formandos"
+            >
+              <figure>
+                <img
+                  src="assets/foto-original-formanda.png"
+                  alt="Foto original da formanda com capelo e beca"
+                />
+              </figure>
+              <figure>
+                <img
+                  src="assets/foto-original-formando.png"
+                  alt="Foto original do formando com capelo e beca"
+                />
+              </figure>
+            </div>
+            
+              <g transform="translate(10 0)">
+                <path d="m15 32 40-20 40 20-40 18zM30 43h50v12H30z" />
+                <circle cx="55" cy="70" r="20" />
+                <path d="M33 91h44l20 50H13z" />
+                <path d="M92 33h3v45h-3z" />
+              </g>
+              <g transform="translate(140 0)">
+                <path d="m10 32 40-20 40 20-40 18zM25 43h50v12H25z" />
+                <circle cx="50" cy="70" r="20" />
+                <path d="M27 90h46l20 51H7z" />
+                <path d="M87 33h3v45h-3z" />
+              </g>
+            </svg>
+            <h2>As melhores histórias<br />merecem uma celebração.</h2>
+            <p class="intro">
+              Depois de tantos aprendizados, risadas e conquistas, queremos
+              dividir essa alegria com quem faz parte da nossa história. Você é
+              nosso convidado para o
+              <strong>churrasco de comemoração da formatura!</strong>
+            </p>
+            <p class="start-time">
+              Nosso churrasco começa às <strong>21:30h</strong>.
+            </p>
+            <p class="invite-note">
+              Este convite é para o churrasco de comemoração, após a formatura.
+              A cerimônia não está incluída.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section menu" id="valores">
+        <div class="wrap">
+          <div class="center">
+            <span class="collage bulb" aria-hidden="true"></span>
+            <p class="kicker">Uma noite para brindar nossa história</p>
+            <h2>Churrasco, conversa<br />e boas memórias.</h2>
+          </div>
+          <article class="menu-ticket">
+            <div class="menu-text">
+              <p class="kicker">Espeto escolhido para a comemoração</p>
+              <h3>Mini</h3>
+              <p>
+                Para compartilhar esse momento com a gente.<br /><strong
+                  >Sem bebida liberada.</strong
+                >
+              </p>
+            </div>
+            <div class="menu-price">
+              <strong>R$ 75</strong><small>por pessoa</small>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section" id="local">
+        <div class="wrap location-grid">
+          <div>
+            <p class="kicker">Nos encontramos aqui</p>
+            <h2>Espaço Grill</h2>
+            <address class="address">
+              Av. Getúlio Vargas, 2301<br />São Leopoldo · RS
+            </address>
+            <p>Trace sua rota e venha celebrar com a gente!</p>
+            <div class="actions">
+              <a
+                class="button"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Churrascaria%20Espa%C3%A7o%20Grill%2C%20Av.%20Get%C3%BAlio%20Vargas%202301%2C%20S%C3%A3o%20Leopoldo%20RS"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Como chegar</a
+              ><button class="button outline" id="copy-address" type="button">
+                Copiar endereço
+              </button>
+            </div>
+            <p id="copy-status" class="copy-status" role="status"></p>
+          </div>
+          <div class="location-card">
+            <div class="map-cover" id="map-cover">
+              <svg class="icon" aria-hidden="true"><use href="#pin" /></svg>
+              <p>
+                <strong
+                  >O ponto de encontro<br />das nossas boas memórias.</strong
+                >
+              </p>
+              <button class="button" type="button" id="load-map">
+                Explorar o mapa
+              </button>
+            </div>
+            <div id="map-container"></div>
+          </div>
+        </div>
+      </section>
+      <section class="section rsvp" id="presenca">
+        <div class="wrap">
+          <div class="rsvp-card">
+            <span class="collage megaphone" aria-hidden="true"></span>
+            <p class="kicker">Falta você nessa comemoração</p>
+            <h2>Posso contar com<br />a sua presença?</h2>
+            <p>
+              Vai ser muito especial ter você com a gente no churrasco. Confirme
+              quem vem e prepare-se para uma noite cheia de boas memórias.
+            </p>
+            <button
+              class="button light"
+              id="yes-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="confirmation"
+            >
+              Sim, eu vou!
+            </button>
+            <p class="deadline">Confirme até 02 de dezembro de 2026</p>
+          </div>
+          <div class="form-section" id="confirmation" hidden>
+            <div class="form-header">
+              <div>
+                <p class="kicker">Sua presença faz a diferença</p>
+                <h3>Quem vem comemorar?</h3>
+              </div>
+              <svg class="icon" aria-hidden="true"><use href="#robot" /></svg>
+            </div>
+            <form
+              id="rsvp-form"
+              action="https://docs.google.com/forms/d/e/1FAIpQLSfiua6s9yLcSKF34EkMY3ZauVoXu76W_F7xjU89AzABdcaEow/formResponse?embedded=true"
+              method="POST"
+              target="google-response"
+            >
+              <div class="field">
+                <label for="quantity">Quantidade de Pessoas Confirmadas</label
+                ><input
+                  id="quantity"
+                  name="entry.755692020"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  inputmode="numeric"
+                  required
+                  aria-describedby="quantity-help"
+                />
+                <p class="hint" id="quantity-help">
+                  Inclua você na quantidade. Depois, preencha o nome de cada
+                  pessoa.
+                </p>
+              </div>
+              <fieldset id="names-fieldset" disabled>
+                <legend>Nome(s)</legend>
+                <p class="hint" id="names-help">
+                  Informe primeiro a quantidade de pessoas para liberar os
+                  nomes.
+                </p>
+                <div id="names" class="names-grid">
+                  <input
+                    type="text"
+                    placeholder="Escolha a quantidade acima"
+                    aria-label="Nomes indisponíveis até informar a quantidade"
+                    disabled
+                  />
+                </div>
+              </fieldset>
+              <input id="google-names" type="hidden" name="entry.1488535044" />
+              <div id="summary" class="summary" hidden aria-live="polite"></div>
+              <p class="privacy">
+                Ao enviar, você compartilha a quantidade e os nomes com os
+                organizadores para a lista de presença do churrasco.
+              </p>
+              <button class="button" type="submit" id="submit-button">
+                Enviar os dados
+              </button>
+              <p id="form-status" class="status" role="status"></p>
+            </form>
+            <div class="thanks" id="thanks" hidden tabindex="-1">
+              <span class="collage burst" aria-hidden="true"></span>
+              <h3>Confira o retorno da confirmação</h3>
+              <p>
+                O Google Forms precisa mostrar
+                <strong>“Sua resposta foi registrada”</strong> para indicar que
+                o envio foi concluído.
+              </p>
+              <p class="hint" id="response-help">
+                Confira a mensagem exibida abaixo. Depois, selecione a opção
+                correspondente.
+              </p>
+              <a
+                id="fallback-link"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfiua6s9yLcSKF34EkMY3ZauVoXu76W_F7xjU89AzABdcaEow/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir formulário com os dados preenchidos</a
+              ><iframe
+                class="response-frame"
+                name="google-response"
+                id="google-response"
+                title="Retorno do Google Forms sobre o envio da presença"
+                src="about:blank"
+              ></iframe>
+              <div class="verify-actions" id="verify-actions">
+                <button class="button" type="button" id="confirm-success">
+                  Sim, apareceu “Sua resposta foi registrada”</button
+                ><button
+                  class="button outline"
+                  type="button"
+                  id="confirm-retry"
+                >
+                  Não apareceu — repetir confirmação
+                </button>
+              </div>
+              <div class="confirmed-result" id="confirmed-result" hidden>
+                <h3>Presença confirmada com sucesso!</h3>
+                <p>Recebemos sua confirmação. Estamos esperando por vocês!</p>
+                <img
+                  src="assets/criancas-joinha.png"
+                  alt="As duas crianças formandas fazendo sinal de joinha"
+                />
+              </div>
+              <div class="retry-result" id="retry-result" hidden>
+                <strong>Não foi possível confirmar o envio.</strong>
+                <p>
+                  Por favor, repita a confirmação para garantir que seus dados
+                  foram registrados.
+                </p>
+                <button class="button" type="button" id="retry-form">
+                  Repetir confirmação
+                </button>
+              </div>
+              <p><strong>Vai ser inesquecível. Até lá!</strong></p>
+            </div>
+          </div>
+          <noscript
+            ><p class="center">
+              Para confirmar sua presença,
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfiua6s9yLcSKF34EkMY3ZauVoXu76W_F7xjU89AzABdcaEow/viewform"
+                >abra o formulário de confirmação</a
+              >.
+            </p></noscript
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-collage" aria-hidden="true">
+        <span class="collage camera"></span><span class="collage bolt"></span>
+      </div>
+      <p class="footer-code">&lt; boas memórias /&gt;</p>
+      <p>Feito com carinho · Uma conquista, duas histórias</p>
+    </footer>
+    <script>
+      "use strict";
+      // Campos conferidos no formulário público. A planilha recebe as respostas pelo vínculo do Forms.
+      const CONFIG = Object.freeze({
+        price: 75,
+        quantityEntry: "entry.755692020",
+        namesEntry: "entry.1488535044",
+        formUrl:
+          "https://docs.google.com/forms/d/e/1FAIpQLSfiua6s9yLcSKF34EkMY3ZauVoXu76W_F7xjU89AzABdcaEow/viewform",
+      });
+      const $ = (id) => document.getElementById(id);
+      const money = (value) =>
+        value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+      function reveal(element) {
+        element.scrollIntoView({
+          behavior: reducedMotion.matches ? "instant" : "smooth",
+          block: "start",
+        });
+      }
+      $("yes-button").addEventListener("click", () => {
+        $("confirmation").hidden = false;
+        $("yes-button").setAttribute("aria-expanded", "true");
+        reveal($("confirmation"));
+        $("quantity").focus({ preventScroll: true });
+      });
+      let cachedNames = [];
+      function updateNames() {
+        const existing = [...$("names").querySelectorAll("input[data-person]")];
+        existing.forEach((input, i) => (cachedNames[i] = input.value));
+        const count = $("quantity").valueAsNumber;
+        const valid = Number.isInteger(count) && count >= 1 && count <= 100;
+        $("names-fieldset").disabled = !valid;
+        $("summary").hidden = !valid;
+        $("names").replaceChildren();
+        $("names-help").textContent = valid
+          ? "Preencha um nome completo por pessoa, incluindo o seu."
+          : "Informe primeiro a quantidade de pessoas para liberar os nomes.";
+        if (!valid) {
+          const placeholder = document.createElement("input");
+          placeholder.disabled = true;
+          placeholder.placeholder = "Escolha a quantidade acima";
+          placeholder.setAttribute(
+            "aria-label",
+            "Nomes indisponíveis até informar a quantidade",
+          );
+          $("names").append(placeholder);
+          return;
+        }
+        for (let i = 0; i < count; i++) {
+          const row = document.createElement("div"),
+            label = document.createElement("label"),
+            input = document.createElement("input");
+          input.id = `person-${i + 1}`;
+          input.dataset.person = String(i + 1);
+          input.type = "text";
+          input.required = true;
+          input.maxLength = 150;
+          input.autocomplete = i === 0 ? "name" : "off";
+          input.value = cachedNames[i] || "";
+          input.placeholder = i === 0 ? "Seu nome completo" : "Nome completo";
+          label.htmlFor = input.id;
+          label.textContent = `Pessoa ${i + 1}`;
+          input.addEventListener("input", () => input.setCustomValidity(""));
+          row.append(label, input);
+          $("names").append(row);
+        }
+        $("summary").textContent =
+          `${count} ${count === 1 ? "pessoa" : "pessoas"} · Mini ${money(CONFIG.price)} por pessoa · Total: ${money(count * CONFIG.price)}. Sem bebida liberada.`;
+      }
+      $("quantity").addEventListener("input", updateNames);
+      let submitting = false;
+      $("rsvp-form").addEventListener("submit", (event) => {
+        if (submitting) {
+          event.preventDefault();
+          return;
+        }
+        if (!navigator.onLine) {
+          event.preventDefault();
+          $("form-status").textContent =
+            "Você parece estar sem internet. Reconecte-se e tente novamente.";
+          return;
+        }
+        const inputs = [...$("names").querySelectorAll("input[data-person]")];
+        inputs.forEach((input) =>
+          input.setCustomValidity(
+            input.value.trim() ? "" : "Preencha o nome desta pessoa.",
+          ),
+        );
+        if (
+          inputs.length !== $("quantity").valueAsNumber ||
+          !$("rsvp-form").reportValidity()
+        ) {
+          event.preventDefault();
+          return;
+        }
+        const names = inputs.map((input) => input.value.trim()).join("\n");
+        $("google-names").value = names;
+        const fallback = new URL(CONFIG.formUrl);
+        fallback.searchParams.set("usp", "pp_url");
+        fallback.searchParams.set(CONFIG.quantityEntry, $("quantity").value);
+        fallback.searchParams.set(CONFIG.namesEntry, names);
+        $("fallback-link").href = fallback.href;
+        submitting = true;
+        $("submit-button").disabled = true;
+        $("submit-button").textContent = "Dados enviados para conferência";
+        $("quantity").readOnly = true;
+        inputs.forEach((input) => (input.readOnly = true));
+        $("form-status").textContent =
+          "Confira o retorno do Google Forms abaixo para validar o envio.";
+        $("thanks").hidden = false;
+        $("confirmed-result").hidden = true;
+        $("retry-result").hidden = true;
+        $("verify-actions").hidden = false;
+        reveal($("thanks"));
+        $("thanks").focus({ preventScroll: true });
+        // O retorno do Google Forms é exibido no iframe. Por segurança, o site não presume sucesso apenas pelo carregamento.
+      });
+      $("confirm-success").addEventListener("click", () => {
+        $("confirmed-result").hidden = false;
+        $("retry-result").hidden = true;
+        $("verify-actions").hidden = true;
+        $("response-help").textContent =
+          "Confirmação validada por você ao visualizar a mensagem de registro do Google Forms.";
+        reveal($("confirmed-result"));
+      });
+      function repeatConfirmation() {
+        submitting = false;
+        $("thanks").hidden = true;
+        $("confirmed-result").hidden = true;
+        $("retry-result").hidden = true;
+        $("submit-button").disabled = false;
+        $("submit-button").textContent = "Enviar os dados";
+        $("quantity").readOnly = false;
+        [...$("names").querySelectorAll("input[data-person]")].forEach(
+          (input) => (input.readOnly = false),
+        );
+        $("form-status").textContent =
+          "Repita o envio e confira novamente a mensagem do Google Forms.";
+        $("quantity").focus({ preventScroll: true });
+        reveal($("confirmation"));
+      }
+      $("confirm-retry").addEventListener("click", () => {
+        $("verify-actions").hidden = true;
+        $("retry-result").hidden = false;
+      });
+      $("retry-form").addEventListener("click", repeatConfirmation);
+      $("load-map").addEventListener("click", () => {
+        const frame = document.createElement("iframe");
+        frame.title = "Mapa do Espaço Grill em São Leopoldo";
+        frame.src =
+          "https://maps.google.com/maps?q=Churrascaria%20Espa%C3%A7o%20Grill%2C%20Av.%20Get%C3%BAlio%20Vargas%202301%2C%20S%C3%A3o%20Leopoldo%20RS&output=embed";
+        frame.referrerPolicy = "no-referrer-when-downgrade";
+        frame.allowFullscreen = true;
+        $("map-container").append(frame);
+        $("map-cover").hidden = true;
+      });
+      $("copy-address").addEventListener("click", async () => {
+        const address =
+          "Espaço Grill — Av. Getúlio Vargas, 2301, São Leopoldo - RS";
+        try {
+          await navigator.clipboard.writeText(address);
+          $("copy-status").textContent = "Endereço copiado. Até lá!";
+        } catch {
+          $("copy-status").textContent = "Selecione e copie: " + address;
+        }
+      });
+    </script>
+  </body>
+</html>

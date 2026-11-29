@@ -1,0 +1,48 @@
+CONVITE DE FORMATURA — VERSÃO ATUALIZADA
+
+COMO ABRIR
+Extraia a pasta e abra index.html no VS Code. Use Open with Live Server.
+Esta entrega contém a versão atualizada; substitua o index.html da sua pasta original pelo arquivo deste pacote.
+
+PRESENÇA
+O botão “Sim, eu vou!” abre a seção e rola até ela.
+Informe a quantidade (incluindo você). Um campo de nome é criado por pessoa.
+O envio faz um POST nativo ao Google Forms e mostra o retorno real do Google na própria página, junto da mensagem de agradecimento.
+A confirmação definitiva é a mensagem “Sua resposta foi registrada” no retorno do Google.
+Caso o navegador bloqueie esse retorno, há um link para abrir o formulário com os dados preenchidos. Confira se já foi registrado antes de enviar novamente.
+
+CAMPOS VINCULADOS
+Quantidade de Pessoas Confirmadas / quantasPessoas: entry.755692020
+Nome(s) / nome: entry.1488535044
+Os nomes são reunidos em um único campo, separados por quebras de linha.
+As respostas chegam à planilha vinculada por meio do Google Forms. Não há escrita direta na planilha nem credenciais no HTML.
+Planilha informada: https://docs.google.com/spreadsheets/d/1p-8QMdv4bhAwTGN0TAOrHX1GGj47wCqqZeMqm1AxA0s/edit
+Confira em Respostas > Ver no Planilhas, dentro do Forms, se esta é a planilha vinculada. A leitura dos links não permite comprovar esse vínculo de gravação.
+
+CONTEÚDO
+Mini: R$ 75 por pessoa, sem bebida liberada.
+Local: Espaço Grill, Av. Getúlio Vargas, 2301, São Leopoldo - RS.
+Data e horário preservados do HTML original: 18/12/2026, às 22h.
+Prazo preservado: 02/12/2026.
+Mapa interativo sob demanda, botões de rota, Google Maps e cópia do endereço.
+O convite é explicitamente para o churrasco, não para a cerimônia.
+A pasta local original continha somente index.html: a imagem convite-formatura.png referenciada não estava presente. Foi substituída por um convite em HTML com ilustração de dois formandos. As ilustrações são decorativas, não recortes das fotos das crianças.
+O calendário é uma recriação em CSS baseada no modelo enviado, nas cores do site original.
+
+VERIFICAÇÃO
+Sintaxe JavaScript e testes de lógica passaram: abertura, quantidade inteira, liberação dos nomes, campos obrigatórios, preservação dos nomes, total, bloqueio offline, campos Google, prevenção de envio repetido e carregamento de mapa.
+Nenhuma resposta fictícia foi enviada ao Forms. Faça uma confirmação real e confira o recebimento antes de distribuir o convite.
+A prévia no navegador de verificação não acessou o servidor local; a renderização visual e o envio de ponta a ponta não foram validados nesta sessão.
+
+REVISÃO VISUAL
+Botão duplicado Abrir no Maps removido; mantidos Como chegar e Copiar endereço.
+Horário apenas no convite principal; endereço apenas na seção do mapa.
+Adesivos editados a partir das duas referências enviadas: alfinete, megafone, lâmpada, câmera, estrela e raio.
+A pasta assets deve permanecer junto do index.html. Os recortes são exibidos via CSS a partir da imagem transparente assets/adesivos.png.
+
+
+ATUALIZAÇÕES DESTA ENTREGA
+- As duas fotos originais foram adicionadas abaixo de “O grande dia está chegando”, em assets/foto-original-formanda.png e assets/foto-original-formando.png.
+- Foram adicionadas imagens geradas com os formandos fazendo joinha: assets/formanda-joinha.png e assets/criancas-joinha.png. A tela de sucesso utiliza a imagem conjunta.
+- Depois do envio, confira o retorno real do Google Forms no quadro incorporado. Se aparecer “Sua resposta foi registrada”, clique em “Sim, apareceu...” para revelar a confirmação com as crianças. Se não aparecer, clique em “Não apareceu — repetir confirmação” e depois em “Repetir confirmação”.
+- Importante: por segurança do navegador, uma página não consegue ler automaticamente o conteúdo interno do Google Forms incorporado (origem externa). Por isso, a validação final é feita pelo usuário após conferir a mensagem oficial do Google; o site não declara sucesso apenas porque o iframe carregou.
